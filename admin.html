@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Chithu Artworks</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Specific admin styles */
+        body { background-color: var(--bg-secondary); }
+        .admin-page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        /* Full Page Login */
+        .login-container {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-primary);
+        }
+        .login-card {
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+        }
+        .login-card h2 { margin-bottom: 2rem; }
+        .login-card input {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        /* Dashboard View */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .logout-btn {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .logout-btn:hover { background: var(--border-color); }
+        
+        .admin-section-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .admin-section-card h3 {
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        
+        @media (min-width: 900px) {
+            .dashboard-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .form-row input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+        
+        .table-view {
+            max-height: 500px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .back-store {
+            color: var(--accent-color);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+        
+        .edit-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: background-color var(--transition-fast);
+            margin-right: 0.5rem;
+        }
+        .edit-btn:hover { background-color: #2980b9; }
+
+        .option-group-card {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            background: var(--bg-primary);
+        }
+        
+        .option-group-card h4 {
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Full Page Login -->
+    <div id="loginView" class="login-container">
+        <div class="login-card">
+            <h2>Admin Login</h2>
+            <input type="password" id="adminPassword" placeholder="Enter PIN (1234)">
+            <button id="adminLoginBtn" class="primary-btn" style="width:100%">Access Dashboard</button>
+            <p id="adminError" style="color:#e74c3c; margin-top:1rem;"></p>
+            <a href="index.html" style="display:block; margin-top:2rem; color:var(--text-secondary); text-decoration:none;">&larr; Back to Store</a>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboardView" class="admin-page-container hidden" style="display:none;">
+        <a href="index.html" class="back-store">&larr; Back to Live Store</a>
+        <div class="dashboard-header">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Manage your store products and dynamic customization options.</p>
+            </div>
+            <button id="logoutBtn" class="logout-btn">Log out</button>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="admin-section-card">
+                <h3>🛍️ Manage Products <button id="openAddProdBtn" class="primary-btn" style="padding: 0.4rem 1rem; font-size: 0.9rem;">+ Add Product</button></h3>
+                <div id="adminProductTable" class="table-view"></div>
+            </div>
+        </div>
+    </div>
+</div>
+    
+    <!-- Modal: Edit/Add Product -->
+    <div id="prodModal" class="modal hidden">
+        <div class="modal-content" style="max-width: 600px; max-height: 90vh; overflow-y: auto;">
+            <span class="close-modal" id="closeProdModal">&times;</span>
+            <h2 id="prodModalTitle">Add/Edit Product</h2>
+            
+            <div style="margin-top:1.5rem;">
+                <label style="display:block; font-weight:500; margin-bottom:0.5rem;">Basic Info</label>
+                <input type="hidden" id="prodEditId">
+                <input type="text" id="prodName" placeholder="Product Name" style="width:100%; margin-bottom:1rem; padding:0.8rem; border-radius:8px; border:1px solid var(--border-color)">
+                <input type="number" id="prodPrice" placeholder="Base Price" style="width:100%; margin-bottom:1rem; padding:0.8rem; border-radius:8px; border:1px solid var(--border-color)">
+                <input type="text" id="prodImg" placeholder="Image URL" style="width:100%; margin-bottom:1.5rem; padding:0.8rem; border-radius:8px; border:1px solid var(--border-color)">
+            </div>
+
+            <div style="border-top: 1px solid var(--border-color); padding-top: 1.5rem; margin-top: 1rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                    <h3 style="font-size:1.1rem;">Customization Options</h3>
+                    <button id="addOptionGroupBtnInModal" class="primary-btn" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">+ Add Group</button>
+                </div>
+                <div id="modalOptionsContainer">
+                    <!-- Option groups will be rendered here -->
+                </div>
+            </div>
+
+            <button id="saveProdBtn" class="primary-btn" style="width:100%; margin-top:2rem;">Save Product</button>
+        </div>
+    </div>
+    
+
+    
+    <!-- Modal: Edit Choice (Sub-option) -->
+    <div id="choiceModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal" id="closeChoiceModal">&times;</span>
+            <h2 id="choiceModalTitle">Edit Sub-Option</h2>
+            <input type="hidden" id="choiceGroupId">
+            <input type="hidden" id="choiceEditId">
+            <input type="text" id="choiceName" placeholder="Choice Name (e.g. Red, Standard)" style="width:100%; margin:1rem 0; padding:0.8rem; border-radius:8px; border:1px solid var(--border-color)">
+            <input type="number" id="choicePrice" placeholder="Additional Price (can be 0)" style="width:100%; margin-bottom:1rem; padding:0.8rem; border-radius:8px; border:1px solid var(--border-color)">
+            <button id="saveChoiceBtn" class="primary-btn" style="width:100%">Save Sub-Option</button>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

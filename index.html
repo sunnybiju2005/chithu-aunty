@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chithu Artworks | Handcrafted Artwork</title>
+    <meta name="description" content="Discover premium, handmade artwork, crafted with love and aesthetic precision.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">Chithu Artworks</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Collection</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button id="themeToggle">🌓</button>
+        </div>
+    </nav>
+
+    <!-- Removed Inline Admin Elements -->
+
+    <!-- Product Customization Modal -->
+    <div id="customizeModal" class="modal hidden">
+        <div class="modal-content customize-content">
+            <span class="close-modal">&times;</span>
+            <div class="customization-grid">
+                <div class="customization-image">
+                    <img id="custImg" src="" alt="Product">
+                </div>
+                <div class="customization-details">
+                    <h2 id="custName">Product Name</h2>
+                    <p class="price" id="custBasePrice">₹0</p>
+                    
+                    <div id="dynamicOptionsContainer"></div>
+
+                    <div class="options-group">
+                        <label>Custom Notes / Instructions</label>
+                        <textarea id="customNotes" rows="3" placeholder="Any specific requirements..."></textarea>
+                    </div>
+
+                    <div class="total-section">
+                        <h3>Total Price: <span id="totalPriceCalc">₹0</span></h3>
+                    </div>
+
+                    <div class="order-actions">
+                        <button id="whatsappOrderBtn" class="primary-btn whatsapp-btn">
+                            Order via WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1>Handcrafted Elegance.</h1>
+            <p>Bespoke artwork tailored to your unique aesthetic, crafted with passion and precision.</p>
+            <a href="#products" class="primary-btn">Explore Collection</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Featured Products -->
+        <section id="products" class="products-section">
+            <div class="section-header">
+                <h2>Our Collection</h2>
+                <p>Meticulously handcrafted pieces that bring life to any space.</p>
+            </div>
+            
+            <div class="product-grid" id="productContainer">
+                <!-- Products injected via JS -->
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="about-content">
+                <h2>About The Artist</h2>
+                <p>Every piece at Chithu Artworks' workshop is created with a deep love for artistic expression. We specialize in bespoke, handmade creations that resonate with elegance and emotional depth. Customization is at the heart of what we do—because your art should be as unique as you are.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer / Contact -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Chithu Artworks</h3>
+                <p>Premium Handcrafted Art</p>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p>Phone: +91 8848241519</p>
+                <p>Email: contact@chithuartworks.com</p>
+            </div>
+            <div class="footer-social">
+                <h4>Follow Us</h4>
+                <a href="#" class="social-link">Instagram</a>
+                <a href="#" class="social-link">WhatsApp</a>
+
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Chithu Artworks. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/918848241519?text=Hello!%20I'm%20interested%20in%20your%20artworks." target="_blank" class="floating-wa">
+        💬
+    </a>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
